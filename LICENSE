@@ -1,0 +1,20 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+The native `libopenscad_cli.so` binary distributed by FFForgeCAD combines
+OpenSCAD (GPLv2+) with CGAL 5.6.2 (GPLv3+), GMP 6.3.0 (LGPLv3),
+MPFR 4.2.1 (LGPLv3), Manifold (Apache-2.0), oneTBB (Apache-2.0),
+Clipper2 (BSL-1.0), and lib3mf (BSD-2-Clause), and is therefore
+licensed as a combined work under the GNU General Public License
+version 3 or (at your option) any later version.
+
+The full text of the GNU General Public License v3.0 is available at:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+The reproducible Docker + Android NDK r27c build scripts and upstream
+source references are provided in this repository (`Dockerfile`,
+`build-engine.ps1`, `scripts/`, and `fetch-libraries.ps1`).
