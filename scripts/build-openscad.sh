@@ -8,10 +8,15 @@ OUT_DIR="/out"
 mkdir -p "${SRC_DIR}" "${OUT_DIR}"
 cd "${SRC_DIR}"
 
-echo "=== Cloning OpenSCAD (with Manifold & Clipper2 submodules) ==="
+OPENSCAD_REF="${OPENSCAD_REF:-master}"
+echo "=== Cloning OpenSCAD (${OPENSCAD_REF}, with Manifold & Clipper2 submodules) ==="
 if [ ! -d openscad ]; then
-  git clone --depth 1 --recurse-submodules --shallow-submodules \
-    https://github.com/openscad/openscad.git openscad
+  git clone --depth 1 --branch "${OPENSCAD_REF}" --recurse-submodules --shallow-submodules \
+    https://github.com/openscad/openscad.git openscad 2>/dev/null || {
+    git clone https://github.com/openscad/openscad.git openscad
+    git -C openscad checkout "${OPENSCAD_REF}"
+    git -C openscad submodule update --init --recursive --depth 1
+  }
 fi
 
 cd openscad

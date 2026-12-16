@@ -80,6 +80,6 @@ RUN bash -lc 'set -euo pipefail; \
   cmake --install build-cgal; \
   rm -rf cgal.tar.xz CGAL-5.6.2 build-cgal'
 
-RUN sed -i 's/-DENABLE_CGAL=OFF/-DENABLE_CGAL=ON/' /build/scripts/build-openscad.sh && \
-    sed -i 's/-Wl,-z,max-page-size=16384/-Wl,-z,max-page-size=16384 -lpng16 -lexpat -liconv -lpcre2-8 -lffi -lz -lm/' /build/scripts/build-openscad.sh && \
-    /build/scripts/build-openscad.sh
+ARG OPENSCAD_REF=master
+ENV OPENSCAD_REF=${OPENSCAD_REF}
+RUN /build/scripts/build-openscad.sh

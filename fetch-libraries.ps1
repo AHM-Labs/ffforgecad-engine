@@ -1,13 +1,16 @@
+param(
+    [string]$OutDir = ""
+)
+
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$RepoRoot = Split-Path -Parent $ScriptDir
-$AssetsDir = Join-Path $RepoRoot "app\src\main\assets"
+$AssetsDir = if ([string]::IsNullOrWhiteSpace($OutDir)) { Join-Path $ScriptDir "dist\assets" } else { $OutDir }
 $LibsDir = Join-Path $AssetsDir "libraries"
 $FontsDir = Join-Path $AssetsDir "fonts"
 $SamplesDir = Join-Path $AssetsDir "samples"
-$ModelsDir = Join-Path $ScriptDir "models"
+$ModelsDir = Join-Path $ScriptDir "dist\models"
 
 New-Item -ItemType Directory -Force -Path $LibsDir, $FontsDir, $SamplesDir, $ModelsDir | Out-Null
 

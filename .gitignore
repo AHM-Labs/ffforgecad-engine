@@ -1,6 +1,7 @@
-out/
-build/
+# Build & Test Outputs
+dist/
+tests/out/
 *.so
-*.a
-*.o
+*.3mf
+*.stl
 .DS_Store
