@@ -19,6 +19,8 @@ Originally extracted from and powering **[FFForgeCAD](https://ffforgecad.ahm-lab
 
 ## Quick Start: Building `libopenscad_cli.so`
 
+> *Want to test the engine without spinning up a Docker NDK build first? Grab prebuilt `arm64-v8a` binaries (`libopenscad_cli.so` + `libc++_shared.so`) from [GitHub Releases](https://github.com/AHM-Labs/ffforgecad-engine/releases).*
+
 ### Prerequisites
 - Docker Desktop / Docker Engine (Linux containers)
 - PowerShell 5.1+ (Windows) or Bash (Linux / macOS)
@@ -71,8 +73,18 @@ chmod +x fetch-libraries.sh
 
 ## Android Integration Guide
 
-1. Copy `dist/arm64-v8a/libopenscad_cli.so` and `dist/arm64-v8a/libc++_shared.so` into your Android module's `src/main/jniLibs/arm64-v8a/` directory.
-   Android extracts `jniLibs` into `context.applicationInfo.nativeLibraryDir` with executable permissions (`W^X` compliant on Android 10+).
+1. Copy `dist/arm64-v8a/libopenscad_cli.so` and `dist/arm64-v8a/libc++_shared.so` into your Android module's `src/main/jniLibs/arm64-v8a/` directory, and enable `useLegacyPackaging = true` in your app module's `build.gradle.kts`.
+   Modern Android Gradle Plugin defaults to `useLegacyPackaging = false` (storing `.so` files uncompressed inside the APK instead of extracting them to `nativeLibraryDir`, which causes `ProcessBuilder` to fail with `ENOENT`). With `useLegacyPackaging = true`, Android extracts `jniLibs` into `context.applicationInfo.nativeLibraryDir` with executable permissions (`W^X` compliant on Android 10+):
+
+```kotlin
+// app/build.gradle.kts (required so Android extracts libopenscad_cli.so to nativeLibraryDir)
+android {
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+    }
+}
+```
+
 2. Invoke `libopenscad_cli.so` from Kotlin/Java via `ProcessBuilder` as an isolated GPLv3 CLI subprocess:
 
 ```kotlin
