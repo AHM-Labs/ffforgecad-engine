@@ -35,9 +35,11 @@ if ([string]::IsNullOrWhiteSpace($DesktopOpenScad) -or -not (Test-Path $DesktopO
 
 # Locate ADB
 if ([string]::IsNullOrWhiteSpace($AdbPath)) {
-    $localAdb = "E:\android-build-tools\android-sdk\platform-tools\adb.exe"
-    if (Test-Path $localAdb) { $AdbPath = $localAdb }
-    else {
+    if (-not [string]::IsNullOrWhiteSpace($env:ANDROID_HOME)) {
+        $sdkAdb = Join-Path $env:ANDROID_HOME "platform-tools\adb.exe"
+        if (Test-Path $sdkAdb) { $AdbPath = $sdkAdb }
+    }
+    if ([string]::IsNullOrWhiteSpace($AdbPath)) {
         $cmd = Get-Command adb -ErrorAction SilentlyContinue
         if ($cmd) { $AdbPath = $cmd.Source }
     }
